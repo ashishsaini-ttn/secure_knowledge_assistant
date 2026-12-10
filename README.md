@@ -87,21 +87,3 @@ Claude Desktop stdio config:
 ```
 
 Set `USE_LLM=1` and `ANTHROPIC_API_KEY` only if you want Claude to rephrase an answer. The sentences still have to come from allowed chunks. Without a key, the assistant returns those sentences directly, which is what the tests check.
-
-## Checks
-
-```bash
-PYTHONPATH=. pytest
-PYTHONPATH=. python eval/run_eval.py
-```
-
-On this corpus the report is 35/35 answered with citations, 9/9 refusals, and 44/44 retrieval. Leave Policy answers use version 2 (24 days), not version 1 (20 days).
-
-## Documents
-
-`data/docs` is the official 12-file sample set. Each file has `title`, `doc_id`, `team`, `date`, and `version`. Leave Policy v1 and v2 share `hr-leave-policy`; only version 2 is searchable. Do not put the answer key in `data/docs`.
-
-## Still yours to submit
-
-- Push the repo and make it public.
-- Record a 4–5 minute demo: `docker compose up`, one question each as general, HR, and finance, one refusal, a cross-team search, and the audit file with no API key in it.
