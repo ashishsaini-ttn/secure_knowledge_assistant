@@ -1,0 +1,11 @@
+services:
+  assistant:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      CHUNK_MODE: subsection
+      USE_LLM: "0"
+      AUDIT_PATH: /app/logs/audit.jsonl
+    volumes:
+      - ./logs:/app/logs
